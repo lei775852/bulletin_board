@@ -1,0 +1,152 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 1048576 bytes for AllocateHeap
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   In 32 bit mode, the process size limit was hit
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Use 64 bit Java on a 64 bit OS
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (memory/allocation.inline.hpp:61), pid=73876, tid=77008
+#
+# JRE version:  (8.0_73-b02) (build )
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.73-b02 mixed mode windows-amd64 compressed oops)
+# Failed to write core dump. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00000000023a8000):  JavaThread "Unknown thread" [_thread_in_vm, id=77008, stack(0x0000000002490000,0x0000000002590000)]
+
+Stack: [0x0000000002490000,0x0000000002590000]
+[error occurred during error reporting (printing stack bounds), id 0xc0000005]
+
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+
+Other Threads:
+
+=>0x00000000023a8000 (exited) JavaThread "Unknown thread" [_thread_in_vm, id=77008, stack(0x0000000002490000,0x0000000002590000)]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap:
+ PSYoungGen      total 75264K, used 1290K [0x000000076c380000, 0x0000000771780000, 0x00000007c0000000)
+  eden space 64512K, 2% used [0x000000076c380000,0x000000076c4c2900,0x0000000770280000)
+  from space 10752K, 0% used [0x0000000770d00000,0x0000000770d00000,0x0000000771780000)
+  to   space 10752K, 0% used [0x0000000770280000,0x0000000770280000,0x0000000770d00000)
+ ParOldGen       total 172032K, used 0K [0x00000006c4a00000, 0x00000006cf200000, 0x000000076c380000)
+  object space 172032K, 0% used [0x00000006c4a00000,0x00000006c4a00000,0x00000006cf200000)
+ Metaspace       used 769K, capacity 4480K, committed 4480K, reserved 1056768K
+  class space    used 75K, capacity 384K, committed 384K, reserved 1048576K
+
+Card table byte_map: [0x0000000011950000,0x0000000012130000] byte_map_base: 0x000000000e32b000
+
+Marking Bits: (ParMarkBitMap*) 0x0000000070260600
+ Begin Bits: [0x0000000012e10000, 0x0000000016ce8000)
+ End Bits:   [0x0000000016ce8000, 0x000000001abc0000)
+
+Polling page: 0x0000000000330000
+
+CodeCache: size=245760Kb used=328Kb max_used=328Kb free=245431Kb
+ bounds [0x0000000002590000, 0x0000000002800000, 0x0000000011590000]
+ total_blobs=57 nmethods=0 adapters=37
+ compilation: enabled
+
+Compilation events (0 events):
+No events
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (10 events):
+Event: 0.039 loading class java/lang/Short
+Event: 0.039 loading class java/lang/Short done
+Event: 0.039 loading class java/lang/Integer
+Event: 0.039 loading class java/lang/Integer done
+Event: 0.039 loading class java/lang/Long
+Event: 0.040 loading class java/lang/Long done
+Event: 0.041 loading class java/lang/NullPointerException
+Event: 0.041 loading class java/lang/NullPointerException done
+Event: 0.041 loading class java/lang/ArithmeticException
+Event: 0.041 loading class java/lang/ArithmeticException done
+
+
+Dynamic libraries:
+0x000000013f040000 - 0x000000013f077000 	D:\Program Files\Java\jdk1.8.0_73\bin\javaw.exe
+0x0000000077a10000 - 0x0000000077baf000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00000000778f0000 - 0x0000000077a0f000 	C:\Windows\system32\kernel32.dll
+0x000007fefd660000 - 0x000007fefd6c7000 	C:\Windows\system32\KERNELBASE.dll
+0x000007feffc20000 - 0x000007feffcfb000 	C:\Windows\system32\ADVAPI32.dll
+0x000007feffa60000 - 0x000007feffaff000 	C:\Windows\system32\msvcrt.dll
+0x000007feff7f0000 - 0x000007feff80f000 	C:\Windows\SYSTEM32\sechost.dll
+0x000007fefeec0000 - 0x000007fefefec000 	C:\Windows\system32\RPCRT4.dll
+0x00000000777f0000 - 0x00000000778ea000 	C:\Windows\system32\USER32.dll
+0x000007feff4c0000 - 0x000007feff527000 	C:\Windows\system32\GDI32.dll
+0x000007feff530000 - 0x000007feff53e000 	C:\Windows\system32\LPK.dll
+0x000007feffb50000 - 0x000007feffc1b000 	C:\Windows\system32\USP10.dll
+0x000007fefb150000 - 0x000007fefb345000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.7601.24483_none_e372d88f30fbb845\COMCTL32.dll
+0x000007fefe080000 - 0x000007fefe0f1000 	C:\Windows\system32\SHLWAPI.dll
+0x000007fefe100000 - 0x000007fefe12e000 	C:\Windows\system32\IMM32.DLL
+0x000007feff8f0000 - 0x000007feff9f9000 	C:\Windows\system32\MSCTF.dll
+0x0000000078ec0000 - 0x0000000078f92000 	D:\Program Files\Java\jdk1.8.0_73\jre\bin\msvcr100.dll
+0x000000006fa50000 - 0x00000000702e0000 	D:\Program Files\Java\jdk1.8.0_73\jre\bin\server\jvm.dll
+0x000007fefa620000 - 0x000007fefa629000 	C:\Windows\system32\WSOCK32.dll
+0x000007feffb00000 - 0x000007feffb4d000 	C:\Windows\system32\WS2_32.dll
+0x000007feff5e0000 - 0x000007feff5e8000 	C:\Windows\system32\NSI.dll
+0x000007fefa980000 - 0x000007fefa9bb000 	C:\Windows\system32\WINMM.dll
+0x000007fefc7f0000 - 0x000007fefc7fc000 	C:\Windows\system32\VERSION.dll
+0x0000000077bb0000 - 0x0000000077bb7000 	C:\Windows\system32\PSAPI.DLL
+0x0000000073ca0000 - 0x0000000073caf000 	D:\Program Files\Java\jdk1.8.0_73\jre\bin\verify.dll
+0x0000000073c70000 - 0x0000000073c99000 	D:\Program Files\Java\jdk1.8.0_73\jre\bin\java.dll
+0x0000000073c50000 - 0x0000000073c66000 	D:\Program Files\Java\jdk1.8.0_73\jre\bin\zip.dll
+
+VM Arguments:
+jvm_args: -Dfile.encoding=UTF-8 
+java_command: com.giec.pack5.SimpleTest
+java_class_path (initial): C:\Users\Administrator\eclipse-workspace\ServletDemo5\target\classes;D:\apache-tomcat-9.0.64\lib\annotations-api.jar;D:\apache-tomcat-9.0.64\lib\catalina-ant.jar;D:\apache-tomcat-9.0.64\lib\catalina-ha.jar;D:\apache-tomcat-9.0.64\lib\catalina-ssi.jar;D:\apache-tomcat-9.0.64\lib\catalina-storeconfig.jar;D:\apache-tomcat-9.0.64\lib\catalina-tribes.jar;D:\apache-tomcat-9.0.64\lib\catalina.jar;D:\apache-tomcat-9.0.64\lib\ecj-4.20.jar;D:\apache-tomcat-9.0.64\lib\el-api.jar;D:\apache-tomcat-9.0.64\lib\jasper-el.jar;D:\apache-tomcat-9.0.64\lib\jasper.jar;D:\apache-tomcat-9.0.64\lib\jaspic-api.jar;D:\apache-tomcat-9.0.64\lib\jsp-api.jar;D:\apache-tomcat-9.0.64\lib\servlet-api.jar;D:\apache-tomcat-9.0.64\lib\tomcat-api.jar;D:\apache-tomcat-9.0.64\lib\tomcat-coyote.jar;D:\apache-tomcat-9.0.64\lib\tomcat-dbcp.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-cs.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-de.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-es.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-fr.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-ja.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-ko.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-pt-BR.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-ru.jar;D:\apache-tomcat-9.0.64\lib\tomcat-i18n-zh-CN.jar;D:\apache-tomcat-9.0.64\lib\tomcat-jdbc.jar;D:\apache-tomcat-9.0.64\lib\tomcat-jni.jar;D:\apache-tomcat-9.0.64\lib\tomcat-util-scan.jar;D:\apache-tomcat-9.0.64\lib\tomcat-util.jar;D:\apache-tomcat-9.0.64\lib\tomcat-websocket.jar;D:\apache-tomcat-9.0.64\lib\websocket-api.jar;D:\maven\maven-repository\customer\ojdbc5.jar;D:\maven\maven-repository\customer\ojdbc5_g.jar;D:\maven\maven-repository\customer\ojdbc5dms.jar;D:\maven\maven-repository\customer\ojdbc5dms_g.jar;D:\maven\maven-repository\customer\ojdbc6.jar;D:\maven\maven-repository\customer\ojdbc6_g.jar;D:\maven\maven-repository\customer\ojdbc6dms.jar;D:\maven\maven-repository\customer\ojdbc6dms_g.jar;D:\maven\maven-repository\customer\simplefan.jar;C:\Users\Adminis
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=D:\Program Files\Java\jdk1.8.0_73
+CLASSPATH=.;D:\Program Files\Java\jdk1.8.0_73\lib;D:\Program Files\Java\jdk1.8.0_73\lib\tools.jar;D:\apache-tomcat-9.0.64\lib\servlet-api.jar;
+PATH=C:/Users/Administrator/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.3.v20220515-1416/jre/bin/server;C:/Users/Administrator/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_17.0.3.v20220515-1416/jre/bin;D:\apache-tomcat-9.0.64\bin;D:\Program Files\Java\jdk1.8.0_73\bin;D:\Program Files\Java\jdk1.8.0_73\jre\bin;C:\ProgramData\Oracle\Java\javapath;D:\ruanjian\OraHome_1\bin;D:\ruanjian\OraHome_1\jre\1.4.2\bin\client;D:\ruanjian\OraHome_1\jre\1.4.2\bin;C:\Program Files (x86)\Common Files\NetSarang;C:\app\Administrator\product\11.2.0\client_1\bin;D:\ruanjian\DevSuiteHome_1\jdk\jre\bin\classic;D:\ruanjian\DevSuiteHome_1\jdk\jre\bin;D:\ruanjian\DevSuiteHome_1\jdk\jre\bin\client;D:\ruanjian\DevSuiteHome_1\jlib;D:\ruanjian\DevSuiteHome_1\jre\1.4.2\bin\client;D:\ruanjian\DevSuiteHome_1\jre\1.4.2\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;.;C:\app\Administrator\product\11.2.0\client_1\network\admin;C:\Program Files\dotnet\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;D:\app\Administrator\product\11.2.0\dbhome_1\bin;D:\maven\apache-maven-3.8.5\bin;D:\Program Files\Git\cmd;D:\Program Files (x86)\Xshell 7\;D:\Program Files (x86)\Xftp 7\;C:\Program Files\Microsoft SQL Server\120\DTS\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\110\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\120\Tools\Binn\;C:\Program Files\Microsoft SQL Server\120\Tools\Binn\;C:\Program Files (x86)\Microsoft SQL Server\120\Tools\Binn\ManagementStudio\;C:\Program Files (x86)\Microsoft SQL Server\120\DTS\Binn\;C:\Users\Administrator\.dotnet\tools;C:\Windows\system32;
+USERNAME=Administrator
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 58 Stepping 9, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 7 , 64 bit Build 7601 (6.1.7601.24499)
+
+CPU:total 4 (4 cores per cpu, 1 threads per core) family 6 model 58 stepping 9, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, aes, clmul, erms, tsc, tscinvbit, tscinv
+
+Memory: 4k page, physical 16473852k(3170164k free), swap 19617680k(5144k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.73-b02) for windows-amd64 JRE (1.8.0_73-b02), built on Jan 29 2016 17:38:49 by "java_re" with MS VC++ 10.0 (VS2010)
+
+time: Sat Oct 22 15:52:16 2022
+elapsed time: 0 seconds (0d 0h 0m 0s)
+
