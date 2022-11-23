@@ -133,6 +133,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 			
 			while(resultset.next())
 			{
+				Integer seq_num = resultset.getInt("seq_num");
 				String warehouse_keeper = resultset.getString("warehouse_keeper") ;
 				String priority_level = resultset.getString("priority_level") ;
 				String item_code = resultset.getString("item_code") ;
@@ -175,7 +176,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 //				UrgentItems ui = new UrgentItems(warehouse_keeper,priority_level,item_code,item_desc,delivery_num,
 //												 vendor_name,received_qty,received_date,accepted_qty,rejected_qty,
 //												 checked_date,item_status);
-				UrgentItems ui = new UrgentItems(warehouse_keeper,priority_level,item_code,item_desc,delivery_num,
+				UrgentItems ui = new UrgentItems(seq_num,warehouse_keeper,priority_level,item_code,item_desc,delivery_num,
 						 vendor_name,received_qty,/*sdf.format(received_date)*/sdf.format(sdf.parse(str_received_date)),accepted_qty,rejected_qty,
 						 str_checked_date,item_status);
 				list.add(ui) ;

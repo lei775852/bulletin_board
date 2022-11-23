@@ -130,10 +130,11 @@ public class UrgentItems {
 		this.item_status = item_status2 ;
 	}
 	*/
-	public UrgentItems(String warehouse_keeper2, String priority_level2, String item_code2, String item_desc2,
+	public UrgentItems(Integer seq_num,String warehouse_keeper2, String priority_level2, String item_code2, String item_desc2,
 			String delivery_num2, String vendor_name2, Integer received_qty2, String received_date2,
 			Integer accepted_qty2, Integer rejected_qty2, String checked_date2, String item_status2) {
 		// TODO Auto-generated constructor stub
+		this.seq_num = seq_num;
 		this.warehouse_keeper = warehouse_keeper2 ;
 		this.priority_level = priority_level2 ;
 		this.item_code = item_code2 ;
