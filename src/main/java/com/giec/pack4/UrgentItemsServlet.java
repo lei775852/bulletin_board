@@ -216,9 +216,9 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		int pageNo = Integer.valueOf(page_Index) ;
 		
 		//int offset = (pageNo - 1) * 26 ;
-		int offset = (pageNo - 1) * 17 ;
+		int offset = (pageNo - 1) * 19 ;
 //		ArrayList<UrgentItems> urgentItems = getCurrentPageList(offset,pageNo*26) ;
-		ArrayList<UrgentItems> urgentItems = getCurrentPageList(offset,pageNo*17) ;
+		ArrayList<UrgentItems> urgentItems = getCurrentPageList(offset,pageNo*19) ;
 
 		request.setAttribute("urgentItems", urgentItems);
 		request.getRequestDispatcher("/UrgentItems_list.jsp").forward(request, response) ;

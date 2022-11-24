@@ -33,7 +33,7 @@
     UrgentItemsServlet uis = new UrgentItemsServlet();
     allRecords = uis.getTotalCount();
     //totalPage = (allRecords / 26) + 1;
-    totalPage = (allRecords / 17) + 1;
+    totalPage = (allRecords / 19) + 1;
     //list = uis.getCurrentPageList(pageIndex, 26) ;
 
     list = (ArrayList<UrgentItems>) request.getAttribute("urgentItems");
@@ -73,6 +73,7 @@
             <th style="width:4%;border-left-style:none;border-top-style:none;">序号</th>
             <th style="width:6%;border-left-style:none;border-top-style:none;">仓管员</th>
             <th style="width:10%;border-left-style:none;border-top-style:none;">物料编码</th>
+            <th style="display: none;"></th>
             <th style="width:20%;border-left-style:none;border-top-style:none;">物料描述</th>
             <th style="width:14%;border-left-style:none;border-top-style:none;">送货单号</th>
             <th style="display: none;width:8%;border-left-style:none;border-top-style:none;">供应商</th>
@@ -100,6 +101,9 @@
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getWarehouse_keeper() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getItem_code() %></td>
 <%--            <td><%=ui.getItem_desc() %></td>--%>
+            <td style="display: none;">
+                <input type="text"/>
+            </td><%--隐藏--%>
             <td style="border-left-style:none;border-top-style:none;">
                 <input type="text"  readonly value="<%=ui.getItem_desc() %>"
                        style="background:black;color:red;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
@@ -107,7 +111,7 @@
 <%--            <td style="table-layout:fixed;border-left-style:none;border-top-style:none;width:100%; height:100%;display:block;overflow:hidden;white-space:nowrap;word-break:keep-all;">--%>
 <%--                <%=ui.getItem_desc() %>--%>
 <%--            </td><!-- 物料名称 -->--%>
-            <td style="border-top-style:none;"><%=ui.getDelivery_num() %></td>
+            <td style="border-top-style:none;">&emsp;<%=ui.getDelivery_num() %></td>
 <%--            <td><%=ui.getVendor_name() %></td>--%>
             <td style="border-left-style:none;border-top-style:none;display: none">
                 <input type="text" readonly value="<%=ui.getVendor_name() %>"
@@ -130,6 +134,9 @@
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getWarehouse_keeper() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getItem_code() %></td>
 <%--            <td><%=ui.getItem_desc() %></td>--%>
+            <td style="display: none;">
+                <input type="text"/>
+            </td><%--隐藏--%>
             <td style="border-left-style:none;border-top-style:none;">
                 <input type="text" readonly value="<%=ui.getItem_desc() %>"
                        style="background: black;color:yellow;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
@@ -137,7 +144,7 @@
 <%--            <td style="table-layout:fixed;border-left-style:none;border-top-style:none;width:100%; height:100%;display:block;overflow:hidden;white-space:nowrap;word-break:keep-all;">--%>
 <%--                <%=ui.getItem_desc() %>--%>
 <%--            </td><!-- 物料名称 -->--%>
-            <td style="border-top-style:none;"><%=ui.getDelivery_num() %></td>
+            <td style="border-top-style:none;">&emsp;<%=ui.getDelivery_num() %></td>
 <%--            <td><%=ui.getVendor_name() %></td>--%>
             <td style="display:none;border-left-style:none;border-top-style:none;">
                 <input type="text" readonly value="<%=ui.getVendor_name() %>"
@@ -159,6 +166,9 @@
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getWarehouse_keeper() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getItem_code() %></td>
 <%--            <td><%=ui.getItem_desc() %></td>--%>
+            <td style="display: none;">
+                <input type="text"/>
+            </td><%--隐藏--%>
             <td style="border-left-style:none;border-top-style:none;">
             <input type="text" readonly value="<%=ui.getItem_desc() %>"
                    style="background:black;color:white;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
@@ -166,7 +176,7 @@
 <%--            <td style="table-layout:fixed;border-left-style:none;border-top-style:none;width:100%; height:100%;display:block;overflow:hidden;white-space:nowrap;word-break:keep-all;">--%>
 <%--                <%=ui.getItem_desc() %>--%>
 <%--            </td><!-- 物料名称 -->--%>
-            <td style="border-top-style:none;"><%=ui.getDelivery_num() %></td>
+            <td style="border-top-style:none;">&emsp;<%=ui.getDelivery_num() %></td>
 <%--            <td><%=ui.getVendor_name() %></td>--%>
             <td style="display:none;border-left-style:none;border-top-style:none;">
             <input type="text" readonly value="<%=ui.getVendor_name() %>"
