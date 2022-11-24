@@ -15,6 +15,7 @@
         #center {width: 40%;height: 100%;background: black;float: left;}
         #right {width: 30%;height: 100%;background: black;float: left;}
         #footer {clear: both;width: 100%;height: 100%;background-color: black;}
+        *{user-select: none; -moz-user-select:none;-webkit-user-select: none;-ms-user-select: none;-khtml-user-selece:none;}
     </style>
 </head>
 <body style="background-color: black">
@@ -42,17 +43,18 @@
 <h2 align="center" style="color:white;line-height:1px;">结构料接收看板</h2>
 <div id="main">
     <div id="left">
-        <tr>
-            <td colspan="3">
-                <nobr style="color: white;float: right;">总&nbsp;&nbsp;页&nbsp;&nbsp;码:<%=totalPage %>当前页码:<%=pageIndex %></nobr>
-                <!-- <input type="button" name="prev_page" onclick="turnTopPage()" value="上一页"/>  -->
-                <!-- <input type="button" name="next_page" onclick="turnBottomPage()" value="下一页" /> -->
-            </td>
-        </tr>
     </div>
     <div id="center">
     </div>
     <div id="right">
+        <tr>
+            <td colspan="3">
+                <%--<nobr style="color: white;float: right;">总&nbsp;&nbsp;页&nbsp;&nbsp;码:<%=totalPage %>当前页码:<%=pageIndex %></nobr>--%>
+                <nobr style="color: white;float: left;"><%=pageIndex %>/<%=totalPage %></nobr>
+                <!-- <input type="button" name="prev_page" onclick="turnTopPage()" value="上一页"/>  -->
+                <!-- <input type="button" name="next_page" onclick="turnBottomPage()" value="下一页" /> -->
+            </td>
+        </tr>
         <nobr style="float: right;color: white;height:20px;">&nbsp;&nbsp;:急料&nbsp;&nbsp;</nobr>
         <div style="float: right;width:20px;height:20px;border-radius:50%;background-color:red;"></div>
         <nobr style="float: right;color: white;height:20px;">&nbsp;&nbsp;:超时&nbsp;&nbsp;</nobr>
@@ -66,7 +68,7 @@
         <input type="hidden" name="pageIndex" value="1" id="pageIndex"/>
     </form>
 
-    <table border="1" style="font-family: 宋体;border-color: white">
+    <table border="1" cellspacing="0px" style="font-family: 宋体;border-collapse:collapse;border-color: white;">
         <tr style="color:white;">
             <th style="width:4%;border-left-style:none;border-top-style:none;">序号</th>
             <th style="width:6%;border-left-style:none;border-top-style:none;">仓管员</th>
@@ -99,16 +101,19 @@
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getItem_code() %></td>
 <%--            <td><%=ui.getItem_desc() %></td>--%>
             <td style="border-left-style:none;border-top-style:none;">
-                <input type="text" readonly value="<%=ui.getItem_desc() %>"
+                <input type="text"  readonly value="<%=ui.getItem_desc() %>"
                        style="background:black;color:red;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
             </td><!-- 物料名称 -->
+<%--            <td style="table-layout:fixed;border-left-style:none;border-top-style:none;width:100%; height:100%;display:block;overflow:hidden;white-space:nowrap;word-break:keep-all;">--%>
+<%--                <%=ui.getItem_desc() %>--%>
+<%--            </td><!-- 物料名称 -->--%>
             <td style="border-top-style:none;"><%=ui.getDelivery_num() %></td>
 <%--            <td><%=ui.getVendor_name() %></td>--%>
             <td style="border-left-style:none;border-top-style:none;display: none">
                 <input type="text" readonly value="<%=ui.getVendor_name() %>"
                        style="background:black;color:red;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
             </td><!-- 供应商 -->
-            <td style="border-top-style:none;"><%=ui.getReceived_qty() %></td>
+            <td style="border-left-style:none;border-top-style:none;"><%=ui.getReceived_qty() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getReceived_date() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getAccepted_qty() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getRejected_qty() %></td>
@@ -129,13 +134,16 @@
                 <input type="text" readonly value="<%=ui.getItem_desc() %>"
                        style="background: black;color:yellow;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
             </td><!-- 物料名称 -->
+<%--            <td style="table-layout:fixed;border-left-style:none;border-top-style:none;width:100%; height:100%;display:block;overflow:hidden;white-space:nowrap;word-break:keep-all;">--%>
+<%--                <%=ui.getItem_desc() %>--%>
+<%--            </td><!-- 物料名称 -->--%>
             <td style="border-top-style:none;"><%=ui.getDelivery_num() %></td>
 <%--            <td><%=ui.getVendor_name() %></td>--%>
             <td style="display:none;border-left-style:none;border-top-style:none;">
                 <input type="text" readonly value="<%=ui.getVendor_name() %>"
                        style="background: black;color:yellow;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
             </td><!-- 供应商 -->
-            <td style="border-top-style:none;"><%=ui.getReceived_qty() %></td>
+            <td style="border-left-style:none;border-top-style:none;"><%=ui.getReceived_qty() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getReceived_date() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getAccepted_qty() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getRejected_qty() %></td>
@@ -155,13 +163,16 @@
             <input type="text" readonly value="<%=ui.getItem_desc() %>"
                    style="background:black;color:white;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
             </td><!-- 物料名称 -->
+<%--            <td style="table-layout:fixed;border-left-style:none;border-top-style:none;width:100%; height:100%;display:block;overflow:hidden;white-space:nowrap;word-break:keep-all;">--%>
+<%--                <%=ui.getItem_desc() %>--%>
+<%--            </td><!-- 物料名称 -->--%>
             <td style="border-top-style:none;"><%=ui.getDelivery_num() %></td>
 <%--            <td><%=ui.getVendor_name() %></td>--%>
             <td style="display:none;border-left-style:none;border-top-style:none;">
             <input type="text" readonly value="<%=ui.getVendor_name() %>"
                    style="background:black;color:white;border:none;outline:none;width: 100%;height:20px; font-size:16px;"/>
             </td><!-- 供应商 -->
-            <td style="border-top-style:none;"><%=ui.getReceived_qty() %></td>
+            <td style="border-left-style:none;border-top-style:none;"><%=ui.getReceived_qty() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getReceived_date() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getAccepted_qty() %></td>
             <td style="border-left-style:none;border-top-style:none;"><%=ui.getRejected_qty() %></td>
