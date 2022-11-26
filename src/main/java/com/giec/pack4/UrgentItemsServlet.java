@@ -42,7 +42,12 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		System.out.println("请求路径为："+servletPath) ;
 		if(servletPath == "/UrgentItemsServlet")
 		{
-			doList(request,response) ;
+			doList(request,response,1) ;
+
+		}
+		if(servletPath == "/UrgentItemsServletNew")
+		{
+			doList(request,response,2) ;
 
 		}
 		
@@ -204,9 +209,97 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		
 		return list ;
 	}
+
+	public ArrayList<UrgentItems> getCurrentPageListAll(){
+		//连接数据库
+		DbUtil db = new DbUtil() ;
+		Connection conn = null ;
+		PreparedStatement statement = null ;
+		ResultSet resultset = null ;
+		ArrayList<UrgentItems> list = new ArrayList<UrgentItems>() ;
+		try {
+			conn = db.getCon() ;
+			String sql = "select * from (select rownum rn, t1.* from Cux_Urgent_Items_V t1)";
+			statement = conn.prepareStatement(sql) ;
+			resultset = statement.executeQuery() ;
+			SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm") ;
+
+			while(resultset.next())
+			{
+				Integer seq_num = resultset.getInt("seq_num");
+				String warehouse_keeper = resultset.getString("warehouse_keeper") ;
+				String priority_level = resultset.getString("priority_level") ;
+				String item_code = resultset.getString("item_code") ;
+				String item_desc = resultset.getString("item_desc") ;
+				String delivery_num = resultset.getString("delivery_num") ;
+				if(delivery_num==null||delivery_num.equals(""))
+				{
+					delivery_num = "" ;
+				}
+				String vendor_name = resultset.getString("vendor_name") ;
+				Integer received_qty = resultset.getInt("received_qty") ;
+				//Date received_date = resultset.getDate("received_date") ;
+				Date received_date = resultset.getDate("received_date") ;
+				//System.out.println("resultset.getDate(\"received_date\"):"+resultset.getDate("received_date"));
+				//System.out.println("resultset.getTime(\"received_date\"):"+resultset.getTime("received_date"));
+				//System.out.println("received_date:"+received_date);
+				String str_received_date = resultset.getDate("received_date")+" "+resultset.getTime("received_date") ;
+				//System.out.println("str_received_date:"+str_received_date);
+				//System.out.println("sub_received_date:"+sdf.format(sdf.parse(str_received_date)));
+				Integer accepted_qty = resultset.getInt("accepted_qty") ;
+				Integer rejected_qty = resultset.getInt("rejected_qty") ;
+				Date checked_date = resultset.getDate("checked_date") ;
+
+				String str_checked_date = resultset.getDate("checked_date")+" "+resultset.getTime("checked_date") ;
+				//System.out.println("str_checked_date:"+str_checked_date);
+				if(checked_date == null || checked_date.equals(""))
+				{
+					str_checked_date = "" ;
+				}
+				else
+				{
+					str_checked_date = sdf.format(sdf.parse(str_checked_date)) ;
+				}
+				//System.out.println("str_checked_date:"+str_checked_date);
+				String item_status = resultset.getString("item_status") ;
+				if(item_status==null ||item_status.equals(""))
+				{
+					item_status = "否";
+				}
+//				UrgentItems ui = new UrgentItems(warehouse_keeper,priority_level,item_code,item_desc,delivery_num,
+//												 vendor_name,received_qty,received_date,accepted_qty,rejected_qty,
+//												 checked_date,item_status);
+				UrgentItems ui = new UrgentItems(seq_num,warehouse_keeper,priority_level,item_code,item_desc,delivery_num,
+						vendor_name,received_qty,/*sdf.format(received_date)*/sdf.format(sdf.parse(str_received_date)),accepted_qty,rejected_qty,
+						str_checked_date,item_status);
+				list.add(ui) ;
+			}
+
+
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (ParseException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} finally {
+
+			try {
+				db.closed();
+				conn.close();
+				statement.close();
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+
+		}
+
+		return list ;
+	}
 	
 	//获得当前记录
-	public void doList(HttpServletRequest request,HttpServletResponse response) throws ServletException, IOException{
+	public void doList(HttpServletRequest request,HttpServletResponse response ,int test) throws ServletException, IOException{
 		
 		String page_Index = request.getParameter("pageIndex") ;
 		if(page_Index == null || page_Index.equals(""))
@@ -218,10 +311,19 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		//int offset = (pageNo - 1) * 26 ;
 		int offset = (pageNo - 1) * 19 ;
 //		ArrayList<UrgentItems> urgentItems = getCurrentPageList(offset,pageNo*26) ;
-		ArrayList<UrgentItems> urgentItems = getCurrentPageList(offset,pageNo*19) ;
-
+		ArrayList<UrgentItems> urgentItems = null;
+		if (test==1) {
+			 urgentItems = getCurrentPageList(offset, pageNo * 19);
+		}else if (test==2){
+			urgentItems = getCurrentPageListAll();
+		}
 		request.setAttribute("urgentItems", urgentItems);
-		request.getRequestDispatcher("/UrgentItems_list.jsp").forward(request, response) ;
+
+		if (test ==1) {
+			request.getRequestDispatcher("/UrgentItems_list.jsp").forward(request, response) ;
+		}else if (test==2){
+			request.getRequestDispatcher("/UrgentItems_list_new.jsp").forward(request, response) ;
+		}
 	}
 	
 	

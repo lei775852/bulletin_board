@@ -90,4 +90,8 @@
   	<servlet-name>UrgentItemsServlet</servlet-name>
   	<url-pattern>/UrgentItemsServlet</url-pattern>
   </servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>UrgentItemsServlet</servlet-name>
+		<url-pattern>/UrgentItemsServletNew</url-pattern>
+	</servlet-mapping>
 </web-app>
