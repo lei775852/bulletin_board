@@ -42,25 +42,26 @@
         <div style="float: right;width:20px;height:20px;border-radius:50%;background-color:white;"></div>
     </div>
 </div>
+
 <div id="footer">
-    <form name="searchForm" id="searchForm" action="UrgentItemsServlet" method="get" style="display: none">
-        <input type="hidden" name="pageIndex" value="1" id="pageIndex"/>
-    </form>
+<%--    <form name="searchForm" id="searchForm" action="UrgentItemsServlet" method="get" style="display: none">--%>
+<%--        <input type="hidden" name="pageIndex" value="1" id="pageIndex"/>--%>
+<%--    </form>--%>
 
     <table border="1" cellspacing="0px" style="font-family: 宋体;border-collapse:collapse;border-color: white;">
         <tr style="color:white;">
-            <th style="width:4%;border-left-style:none;border-top-style:none;">序号</th>
-            <th style="width:6%;border-left-style:none;border-top-style:none;">仓管员</th>
-            <th style="width:10%;border-left-style:none;border-top-style:none;">物料编码</th>
-            <th style="width:16%;border-left-style:none;border-top-style:none;">物料描述</th>
-            <th style="width:10%;border-left-style:none;border-top-style:none;">送货单号</th>
-            <th style="width:8%;border-left-style:none;border-top-style:none;">供应商</th>
-            <th style="width:6%;border-left-style:none;border-top-style:none;">接收数</th>
-            <th style="width:12%;border-left-style:none;border-top-style:none;">接收时间</th>
-            <th style="width:6%;border-left-style:none;border-top-style:none;">合格数</th>
-            <th style="width:6%;border-left-style:none;border-top-style:none;">不合格数</th>
-            <th style="width:12%;border-left-style:none;border-top-style:none;">检验时间</th>
-            <th style="width:4%;border-left-style:none;border-top-style:none;">承认</th>
+            <th style="background:black;top:0;position: sticky;width:4%;">序号</th>
+            <th style="background:black;top:0;position: sticky;width:6%;">仓管员</th>
+            <th style="background:black;top:0;position: sticky;width:10%;">物料编码</th>
+            <th style="background:black;top:0;position: sticky;width:16%;">物料描述</th>
+            <th style="background:black;top:0;position: sticky;width:10%;">送货单号</th>
+            <th style="background:black;top:0;position: sticky;width:8%;">供应商</th>
+            <th style="background:black;top:0;position: sticky;width:6%;">接收数</th>
+            <th style="background:black;top:0;position: sticky;width:12%;">接收时间</th>
+            <th style="background:black;top:0;position: sticky;width:6%;">合格数</th>
+            <th style="background:black;top:0;position: sticky;width:6%;">不合格数</th>
+            <th style="background:black;top:0;position: sticky;width:12%;">检验时间</th>
+            <th style="background:black;top:0;position: sticky;width:4%;">承认</th>
         </tr>
 
         <%
@@ -69,7 +70,6 @@
                 for (UrgentItems ui : list) {
                     count++;
                     String str = ui.getPriority_level();
-                    System.out.println("str.toCharArray():    "+str.toCharArray()[0]);
                      if (str.toCharArray()[0]==65)
                         {
         %>
