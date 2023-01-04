@@ -90,7 +90,7 @@
                 for (UrgentItems ui : list) {
                     count++;
                     String str = ui.getPriority_level();
-                    System.out.println("str.toCharArray():    "+str.toCharArray()[0]);
+                    //System.out.println("str.toCharArray():    "+str.toCharArray()[0]);
                      if (str.toCharArray()[0]==65)
                         {
         %>

@@ -31,13 +31,9 @@
     int totalPage = 1;        //总的页面数，包含查询后的
     ArrayList<UrgentItems> list = null;    //
     UrgentItemsServlet uis = new UrgentItemsServlet();
-    allRecords = uis.getTotalCount();
-    //totalPage = (allRecords / 26) + 1;
-    totalPage = (allRecords / 19) + 1;
-    //list = uis.getCurrentPageList(pageIndex, 26) ;
-
-    list = (ArrayList<UrgentItems>) request.getAttribute("urgentItems");
-
+    allRecords = uis.getTotalCountNew();
+    totalPage = (allRecords / 20) + 1;
+    list = (ArrayList<UrgentItems>) request.getAttribute("ElectronicsItemsServlet");
 
 %>
 <h2 align="center" style="color:white;line-height:1px;">电子料接收看板</h2>
@@ -64,7 +60,7 @@
     </div>
 </div>
 <div id="footer">
-    <form name="searchForm" id="searchForm" action="UrgentItemsServlet" method="get" style="display: none">
+    <form name="searchForm" id="searchForm" action="ElectronicsItemsServlet" method="get" style="display: none">
         <input type="hidden" name="pageIndex" value="1" id="pageIndex"/>
     </form>
 
@@ -90,7 +86,7 @@
                 for (UrgentItems ui : list) {
                     count++;
                     String str = ui.getPriority_level();
-                    System.out.println("str.toCharArray():    "+str.toCharArray()[0]);
+//                    System.out.println("str.toCharArray():    "+str.toCharArray()[0]);
                      if (str.toCharArray()[0]==65)
                         {
         %>
@@ -191,26 +187,10 @@
 
 </body>
 <script type="text/javascript">
-
-
-    //document.getElementById("pageIndex").value ;
     var pageIndex = <%=pageIndex%>;
-    //alert("当前页码："+pageIndex) ;
-
     var allRecords = <%=allRecords%>;
     var totalPage = <%=totalPage%>;
-    console.log(pageIndex);
-    /*
-    //自动刷新页面
-    if(pageIndex < totalPage)
-    {
-        document.getElementById("pageIndex").value = pageIndex + 1 ;
-        document.getElementById("searchForm").submit() ;
-    }else{
-        document.getElementById("pageIndex").value = 1 ;
-        document.getElementById("searchForm").submit() ;
-    }
-    */
+
     setInterval(function () {
         if (pageIndex < totalPage) {
             document.getElementById("pageIndex").value = pageIndex + 1;
@@ -220,37 +200,6 @@
             document.getElementById("searchForm").submit();
         }
     }, 22*1000);
-
-    //上一页
-    function turnTopPage() {
-        alert("ok1");
-        if (pageIndex == 1) {
-            alert("ok2");
-            return;
-        } else {
-            alert("ok3");
-            document.getElementById("pageIndex").value = pageIndex - 1;
-            document.getElementById("searchForm").submit();
-        }
-    }
-
-    //下一页
-    function turnBottomPage() {
-        alert("ok21:" + allRecords);
-        alert("ok22:" + totalPage);
-        if (pageIndex >= totalPage) {
-            alert("ok23");
-            document.getElementById("pageIndex").value = 1;
-            document.getElementById("searchForm").submit();
-            //return ;
-        } else {
-            alert("ok24");
-            document.getElementById("pageIndex").value = pageIndex + 1;
-            document.getElementById("searchForm").submit();
-            alert("ok25");
-        }
-    }
-
 
 </script>
 </html>

@@ -63,17 +63,14 @@
             <th style="background:black;top:0;position: sticky;width:12%;">检验时间</th>
             <th style="background:black;top:0;position: sticky;width:4%;">承认</th>
         </tr>
-
         <%
             int count = 0;
             if (!list.isEmpty()) {
                 for (UrgentItems ui : list) {
                     count++;
                     String str = ui.getPriority_level();
-                    System.out.println("ui.getWarehouse_keeper():"+ui.getWarehouse_keeper());
-                     if (str.toCharArray()[0]==65)
-//                     if (str.toCharArray()[0]==65 && ui.getWarehouse_keeper().equals("WH31"))
-                        {
+                    if (str.toCharArray()[0]==65)
+                    {
         %>
         <tr style="background:black;border-color:white;color:red;">
 <%--            <td style="border-left-style:none;border-top-style:none;"><%=count %></td> --%>

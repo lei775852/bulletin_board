@@ -52,8 +52,8 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		}
 		if(servletPath == "/ElectronicsItemsServlet")
 		{
-			doList(request,response,3) ;
-
+			//doList(request,response,3) ;
+			doListNew(request,response);
 		}
 		if(servletPath == "/ElectronicsItemsServletNew")
 		{
@@ -92,7 +92,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		
 		try {
 			conn = db.getCon() ;
-			String sql = "select count(*) from Cux_Urgent_Items_V" ;
+			String sql = "select count(*) from Cux_Urgent_Items_V where warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42')" ;
 			statement = conn.prepareStatement(sql) ;
 			resultSet = statement.executeQuery() ;
 			//这里使用 while 和 if 都可以
@@ -120,6 +120,46 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		
 		return totalCount ;
 	}
+
+	/*private*/public int getTotalCountNew()
+	{
+		DbUtil db = new DbUtil();
+		Connection conn = null ;
+		PreparedStatement statement = null ;
+		ResultSet resultSet = null ;
+		int totalCount = 0 ;
+
+
+		try {
+			conn = db.getCon() ;
+			String sql = "select count(*) from Cux_Urgent_Items_V where warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29')" ;
+			statement = conn.prepareStatement(sql) ;
+			resultSet = statement.executeQuery() ;
+			//这里使用 while 和 if 都可以
+			if(resultSet.next())
+			{
+				//代表第一列
+				totalCount = resultSet.getInt(1) ;
+			}
+
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} finally {
+
+			try {
+				db.closed();
+				conn.close();
+				statement.close();
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+
+		}
+
+		return totalCount ;
+	}
 	
 	//获取当前页的信息
 	/*private*/public ArrayList<UrgentItems> getCurrentPageList(int offset,int pagesize){
@@ -134,12 +174,15 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 		
 		try {
 			conn = db.getCon() ;
-			String sql = "select *\r\n"
-					+ "  from (select rownum rn, t1.* from Cux_Urgent_Items_V t1)\r\n"
-					+ " where 1 = 1\r\n"
-					+ "   and rn > ?\r\n"
-					+ "   and rn <= ?"
-                    + "   and warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42')";
+//			String sql = "select *\r\n"
+//					+ "  from (select rownum rn, t1.* from Cux_Urgent_Items_V t1)\r\n"
+//					+ " where 1 = 1\r\n"
+//					+ "   and rn > ?\r\n"
+//					+ "   and rn <= ?"
+//                    + "   and warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42')";
+			String sql ="select *  from \n" +
+					"(select rownum as rn,t1.* from Cux_Urgent_Items_V t1 where rownum >0 and warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42'))\n" +
+					"where rn between ? and ?";
 			statement = conn.prepareStatement(sql) ;
 			statement.setInt(1, offset);
 			statement.setInt(2, pagesize);
@@ -321,12 +364,15 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 
 		try {
 			conn = db.getCon() ;
-			String sql = "select *\r\n"
-					+ "  from (select rownum rn, t1.* from Cux_Urgent_Items_V t1)\r\n"
-					+ " where 1 = 1\r\n"
-					+ "   and rn > ?\r\n"
-					+ "   and rn <= ?"
-                    + "   and warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29')";
+//			String sql = "select *\r\n"
+//					+ "  from (select rownum rn, t1.* from Cux_Urgent_Items_V t1)\r\n"
+//					+ " where 1 = 1\r\n"
+//					+ "   and rn > ?\r\n"
+//					+ "   and rn <= ?"
+//                    + "   and warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29')";
+			String sql ="select *  from \n" +
+					"(select rownum as rn,t1.* from Cux_Urgent_Items_V t1 where rownum >0 and warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29'))\n" +
+					"where rn between ? and ?";
 			statement = conn.prepareStatement(sql) ;
 			statement.setInt(1, offset);
 			statement.setInt(2, pagesize);
@@ -507,21 +553,23 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 			page_Index = "1" ;
 		}
 		int pageNo = Integer.valueOf(page_Index) ;
-		
-		//int offset = (pageNo - 1) * 26 ;
 		int offset = (pageNo - 1) * 19 ;
 //		ArrayList<UrgentItems> urgentItems = getCurrentPageList(offset,pageNo*26) ;
 		ArrayList<UrgentItems> urgentItems = null;
 		if (test==1) {
-			 urgentItems = getCurrentPageList(offset, pageNo * 19);
+			urgentItems = getCurrentPageList(offset, pageNo * 19);
+//			request.setAttribute("urgentItems", urgentItems);
 		}else if (test==2){
 			urgentItems = getCurrentPageListAll();
+//			request.setAttribute("urgentItems", urgentItems);
 		}else if (test==3){
-			urgentItems = getElectronicsItemsList(offset, pageNo * 19);
+//			urgentItems = getElectronicsItemsList(offset, pageNo * 20);
+//			request.setAttribute("ElectronicsItemsServlet", urgentItems);
 		}else if (test==4){
 			urgentItems = getElectronicsItemsListAll();
 		}
 		request.setAttribute("urgentItems", urgentItems);
+
 
 		if (test ==1) {
 			request.getRequestDispatcher("/UrgentItems_list.jsp").forward(request, response) ;
@@ -533,6 +581,23 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 			request.getRequestDispatcher("/ElectronicsItems_list_new.jsp").forward(request, response) ;
 		}
 	}
-	
-	
+
+	public void doListNew(HttpServletRequest request,HttpServletResponse response) throws ServletException, IOException{
+
+		String page_Index = request.getParameter("pageIndex") ;
+		if(page_Index == null || page_Index.equals(""))
+		{
+			page_Index = "1" ;
+		}
+		int pageNo = Integer.valueOf(page_Index) ;
+//		System.out.println(pageNo);
+		int offset = (pageNo - 1) * 20 ;
+//		System.out.println(offset);
+
+		ArrayList<UrgentItems> urgentItems = null;
+		urgentItems = getElectronicsItemsList(offset, pageNo * 20);
+		request.setAttribute("ElectronicsItemsServlet", urgentItems);
+		request.getRequestDispatcher("/ElectronicsItems_list.jsp").forward(request, response) ;
+
+	}
 }
