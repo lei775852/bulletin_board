@@ -181,7 +181,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 //					+ "   and rn <= ?"
 //                    + "   and warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42')";
 			String sql ="select *  from \n" +
-					"(select rownum as rn,t1.* from Cux_Urgent_Items_V t1 where rownum >0 and warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42'))\n" +
+					"(select rownum as rn,t1.* from Cux_Urgent_Items_V t1 where warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42'))\n" +
 					"where rn between ? and ?";
 			statement = conn.prepareStatement(sql) ;
 			statement.setInt(1, offset);
@@ -192,7 +192,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 			
 			while(resultset.next())
 			{
-				Integer seq_num = resultset.getInt("seq_num");
+				Integer seq_num = resultset.getInt("rn");
 				String warehouse_keeper = resultset.getString("warehouse_keeper") ;
 				String priority_level = resultset.getString("priority_level") ;
 				String item_code = resultset.getString("item_code") ;
@@ -280,7 +280,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 
 			while(resultset.next())
 			{
-				Integer seq_num = resultset.getInt("seq_num");
+				Integer seq_num = resultset.getInt("rn");
 				String warehouse_keeper = resultset.getString("warehouse_keeper") ;
 				String priority_level = resultset.getString("priority_level") ;
 				String item_code = resultset.getString("item_code") ;
@@ -371,7 +371,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 //					+ "   and rn <= ?"
 //                    + "   and warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29')";
 			String sql ="select *  from \n" +
-					"(select rownum as rn,t1.* from Cux_Urgent_Items_V t1 where rownum >0 and warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29'))\n" +
+					"(select rownum as rn,t1.* from Cux_Urgent_Items_V t1 where warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29'))\n" +
 					"where rn between ? and ?";
 			statement = conn.prepareStatement(sql) ;
 			statement.setInt(1, offset);
@@ -382,7 +382,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 
 			while(resultset.next())
 			{
-				Integer seq_num = resultset.getInt("seq_num");
+				Integer seq_num = resultset.getInt("rn");
 				String warehouse_keeper = resultset.getString("warehouse_keeper") ;
 				String priority_level = resultset.getString("priority_level") ;
 				String item_code = resultset.getString("item_code") ;
@@ -471,7 +471,7 @@ public  class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMo
 			while(resultset.next())
 			{
 //				if (resultset.getString("warehouse_keeper").equals("WH31")){
-					Integer seq_num = resultset.getInt("seq_num");
+					Integer seq_num = resultset.getInt("rn");
 					String warehouse_keeper = resultset.getString("warehouse_keeper") ;
 					String priority_level = resultset.getString("priority_level") ;
 					String item_code = resultset.getString("item_code") ;
