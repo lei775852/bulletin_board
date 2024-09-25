@@ -102,4 +102,8 @@
 		<servlet-name>UrgentItemsServlet</servlet-name>
 		<url-pattern>/ElectronicsItemsServletNew</url-pattern>
 	</servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UrgentItemsServlet</servlet-name>
+        <url-pattern>/MaterialReturnItemsServletNew</url-pattern>
+    </servlet-mapping>
 </web-app>

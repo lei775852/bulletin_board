@@ -7,13 +7,13 @@ import java.sql.SQLException;
 
 public class DbUtil {
 	private static Connection con ;
-	private static String user = "apps" ;
+	private static String user = "dd_for_wf";
 	private static String className = "oracle.jdbc.driver.OracleDriver" ;
 //	private static String password = "apps" ;
 //	private static String url = "jdbc:oracle:thin:@192.168.10.5:1571:UAT" ;
 //	private static String url = "jdbc:oracle:thin:@192.168.10.11:1571:GIECUAT" ;
 	private static String url = "jdbc:oracle:thin:@192.168.10.6:1521:GIECPRD" ;
-	private static String password = "giec2015apps" ;
+	private static String password = "dd_for_wf";
 	public static void main(String[] args)
 	{
 		DbUtil c = new DbUtil();

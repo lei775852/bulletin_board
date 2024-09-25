@@ -1,5 +1,11 @@
 package com.giec.pack3;
 
+import com.giec.pack.DbUtil;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,14 +13,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
-
-import javax.servlet.ServletException;
-import javax.servlet.SingleThreadModel;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
-import com.giec.pack.DbUtil;
 
 /**
  * Servlet implementation class CuxUrgentItemsServlet
@@ -261,7 +259,7 @@ public class CuxUrgentItemsServlet extends HttpServlet  /*implements SingleThrea
 	    
 	    try {
 	    	conn = db.getCon() ;
-		    String sql = "select count(*) from Cux_Urgent_Items_V" ;
+			String sql = "select count(*) from apps.Cux_Urgent_Items_V";
 			statement = conn.prepareStatement(sql) ;
 			resultSet = statement.executeQuery() ;
 			//这里用 while 和 if 都可以
@@ -304,7 +302,7 @@ public class CuxUrgentItemsServlet extends HttpServlet  /*implements SingleThrea
 		try {
 			conn = db.getCon() ;
 			String sql = "select *\r\n"
-					+ "  from (select rownum rn, t1.* from Cux_Urgent_Items_V t1)\r\n"
+					+ "  from (select rownum rn, t1.* from apps.Cux_Urgent_Items_V t1)\r\n"
 					+ " where 1 = 1\r\n"
 					+ "   and rn > ?\r\n"
 					+ "   and rn <= ?" ;

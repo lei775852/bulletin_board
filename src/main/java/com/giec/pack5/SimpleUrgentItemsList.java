@@ -1,13 +1,13 @@
 package com.giec.pack5;
 
+import com.giec.pack.DbUtil;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
-
-import com.giec.pack.DbUtil;
 
 public class SimpleUrgentItemsList extends Thread {
 	public SimpleUrgentItemsList() {
@@ -26,7 +26,7 @@ public class SimpleUrgentItemsList extends Thread {
 		
 		
 		conn = db.getCon() ;
-		String sql = "select * from (select rownum rn, t1.* from Cux_Urgent_Items_V t1) where 1 = 1 and rn > ? and rn <= ?" ;
+        String sql = "select * from (select rownum rn, t1.* from apps.Cux_Urgent_Items_V t1) where 1 = 1 and rn > ? and rn <= ?";
 		try {
 			System.out.println("到这了....1");
 			ps = conn.prepareStatement(sql) ;
@@ -100,7 +100,7 @@ public class SimpleUrgentItemsList extends Thread {
 		
 		try {
 			conn = db.getCon() ;
-			String sql = "select count(*) from Cux_Urgent_Items_V" ;
+            String sql = "select count(*) from apps.Cux_Urgent_Items_V";
 			statement = conn.prepareStatement(sql) ;
 			resultSet = statement.executeQuery() ;
 			//这里使用 while 和 if 都可以

@@ -32,7 +32,7 @@
     ArrayList<UrgentItems> list = null;    //
     UrgentItemsServlet uis = new UrgentItemsServlet();
     allRecords = uis.getTotalCountNew();
-    totalPage = (allRecords / 20) + 1;
+    totalPage = (allRecords / 18) + 1;
     list = (ArrayList<UrgentItems>) request.getAttribute("ElectronicsItemsServlet");
 
 %>
