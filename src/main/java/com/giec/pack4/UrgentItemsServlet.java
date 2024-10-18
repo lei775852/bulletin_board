@@ -261,58 +261,46 @@ public class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMod
         ArrayList<UrgentItems> list = new ArrayList<UrgentItems>();
         try {
             conn = db.getCon();
-//			String sql = "select * from (select rownum rn, t1.* from apps.Cux_Urgent_Items_V t1 where warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42'))";
-//            String sql = "WITH RankedItems AS (" +
-//                    "SELECT distinct t1.*, " +
-//                    "       CASE WHEN (cpci.attribute4 LIKE '%RE61-%' AND cpci.attribute4 NOT LIKE '%RE61-P1%') THEN 'RE61' " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE61-P1%' THEN 'RE61-P1' " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 'RE65' " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 'RE161' " +
-//                    "            ELSE NULL " +
-//                    "       END AS attribute4_category, " +
-//                    "       CASE WHEN (cpci.attribute4 LIKE '%RE61-%' AND cpci.attribute4 NOT LIKE '%RE61-P1%') THEN 1 " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE61-P1%' THEN 2 " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 3 " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 4 " +
-//                    "            ELSE NULL " +
-//                    "       END AS rank_value " +
-//                    "  FROM apps.Cux_Urgent_Items_V t1 " +
-//                    "  LEFT JOIN apps.cux_plan_code_info cpci " +
-//                    "       ON t1.ITEM_CODE = cpci.segment1 " +
-//                    " WHERE warehouse_keeper IN ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42')) " +
-//                    "SELECT * " +
-//                    "FROM RankedItems " +
-//                    "WHERE rank_value = (SELECT MIN(rank_value) " +
-//                    "                    FROM RankedItems ri " +
-//                    "                    WHERE ri.ITEM_CODE = RankedItems.ITEM_CODE " +
-//                    "                      AND ri.PRIORITY_LEVEL = RankedItems.PRIORITY_LEVEL) " +
-//                    "ORDER BY RankedItems.PRIORITY_LEVEL";
-            String sql = "WITH RankedItems AS (" +
-                    " SELECT distinct t1.*," +
-                    "       case when (cpci.attribute4 like '%RE61%' and cpci.attribute4 not like '%P1%') then 'RE61'" +
-                    "            when (cpci.attribute4 like '%RE61%' and cpci.attribute4 like '%P1%') then 'RE61-P1'" +
-                    "            when cpci.attribute4 like '%RE65%' then 'RE65'" +
-                    "            when cpci.attribute4 like '%RE161%' then 'RE161'" +
-                    "            else null" +
-                    "       end  AS attribute4_category " +
-                    "       ,case when (cpci.attribute4 like '%RE61%' and cpci.attribute4 not like '%P1%') then 1" +
-                    "             when (cpci.attribute4 like '%RE61%' and cpci.attribute4 like '%P1%') then 2" +
-                    "             when cpci.attribute4 like '%RE65%' then 3" +
-                    "             when cpci.attribute4 like '%RE161%' then 4" +
-                    "             else null" +
-                    "       end  AS rank_value" +
-                    "  FROM apps.Cux_Urgent_Items_V t1" +
-                    "  LEFT JOIN apps.cux_plan_code_info cpci " +
-                    "       ON t1.ITEM_CODE = cpci.segment1" +
-                    " WHERE warehouse_keeper in ('WH31','WH32','WH33','WH34','WH35','WH36','WH37','WH38','WH39','WH40','WH41','WH42')" +
-                    "        )" +
-                    " SELECT  *" +
-                    " FROM RankedItems" +
-                    " WHERE rank_value = (SELECT MIN(rank_value) " +
-                    "                    FROM RankedItems ri " +
-                    "                    WHERE ri.ITEM_CODE = RankedItems.ITEM_CODE" +
-                    "                      AND ri.PRIORITY_LEVEL = RankedItems.PRIORITY_LEVEL)" +
-                    " ORDER BY RankedItems.PRIORITY_LEVEL,RankedItems.RECEIVED_DATE";
+            String sql = "SELECT *" +
+                    "FROM (" +
+                    "    SELECT DISTINCT " +
+                    "        t1.*," +
+                    "        CASE " +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 NOT LIKE '%P1%') THEN 'RE61'" +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 LIKE '%P1%') THEN 'RE61-P1'" +
+                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 'RE65'" +
+                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 'RE161'" +
+                    "            ELSE NULL" +
+                    "        END AS attribute4_category," +
+                    "        CASE " +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 NOT LIKE '%P1%') THEN 1" +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 LIKE '%P1%') THEN 2" +
+                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 3" +
+                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 4" +
+                    "            ELSE NULL" +
+                    "        END AS rank_value" +
+                    "    FROM " +
+                    "        apps.Cux_Urgent_Items_V t1" +
+                    "    LEFT JOIN " +
+                    "        apps.cux_plan_code_info cpci ON t1.ITEM_CODE = cpci.segment1" +
+                    "    WHERE " +
+                    "        warehouse_keeper IN ('WH31', 'WH32', 'WH33', 'WH34', 'WH35', 'WH36', 'WH37', 'WH38', 'WH39', 'WH40', 'WH41', 'WH42')" +
+                    ") subquery " +
+                    "WHERE rank_value = (" +
+                    "    SELECT MIN(" +
+                    "        CASE " +
+                    "            WHEN (cpci2.attribute4 LIKE '%RE61%' AND cpci2.attribute4 NOT LIKE '%P1%') THEN 1" +
+                    "            WHEN (cpci2.attribute4 LIKE '%RE61%' AND cpci2.attribute4 LIKE '%P1%') THEN 2" +
+                    "            WHEN cpci2.attribute4 LIKE '%RE65%' THEN 3" +
+                    "            WHEN cpci2.attribute4 LIKE '%RE161%' THEN 4" +
+                    "            ELSE NULL" +
+                    "        END" +
+                    "    )" +
+                    "    FROM apps.cux_plan_code_info cpci2" +
+                    "    WHERE subquery.ITEM_CODE = cpci2.segment1" +
+                    ")" +
+                    "OR rank_value IS NULL " +
+                    "order by subquery.PRIORITY_LEVEL,subquery.RECEIVED_DATE";
             statement = conn.prepareStatement(sql);
             resultset = statement.executeQuery();
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
@@ -491,58 +479,46 @@ public class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMod
         ArrayList<UrgentItems> list = new ArrayList<UrgentItems>();
         try {
             conn = db.getCon();
-//			String sql = "select * from (select rownum rn, t1.* from apps.Cux_Urgent_Items_V t1 where warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29'))";
-//            String sql = "WITH RankedItems AS (" +
-//                    "SELECT distinct t1.*, " +
-//                    "       CASE WHEN (cpci.attribute4 LIKE '%RE61-%' AND cpci.attribute4 NOT LIKE '%RE61-P1%') THEN 'RE61' " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE61-P1%' THEN 'RE61-P1' " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 'RE65' " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 'RE161' " +
-//                    "            ELSE NULL " +
-//                    "       END AS attribute4_category, " +
-//                    "       CASE WHEN (cpci.attribute4 LIKE '%RE61-%' AND cpci.attribute4 NOT LIKE '%RE61-P1%') THEN 1 " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE61-P1%' THEN 2 " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 3 " +
-//                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 4 " +
-//                    "            ELSE NULL " +
-//                    "       END AS rank_value " +
-//                    "  FROM apps.Cux_Urgent_Items_V t1 " +
-//                    "  LEFT JOIN apps.cux_plan_code_info cpci " +
-//                    "       ON t1.ITEM_CODE = cpci.segment1 " +
-//                    " WHERE warehouse_keeper IN ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29')) " +
-//                    "SELECT * " +
-//                    "FROM RankedItems " +
-//                    "WHERE rank_value = (SELECT MIN(rank_value) " +
-//                    "                    FROM RankedItems ri " +
-//                    "                    WHERE ri.ITEM_CODE = RankedItems.ITEM_CODE " +
-//                    "                      AND ri.PRIORITY_LEVEL = RankedItems.PRIORITY_LEVEL) " +
-//                    "ORDER BY RankedItems.PRIORITY_LEVEL";
-            String sql = "WITH RankedItems AS (" +
-                    " SELECT distinct t1.*," +
-                    "       case when (cpci.attribute4 like '%RE61%' and cpci.attribute4 not like '%P1%') then 'RE61'" +
-                    "            when (cpci.attribute4 like '%RE61%' and cpci.attribute4 like '%P1%') then 'RE61-P1'" +
-                    "            when cpci.attribute4 like '%RE65%' then 'RE65'" +
-                    "            when cpci.attribute4 like '%RE161%' then 'RE161'" +
-                    "            else null" +
-                    "       end  AS attribute4_category " +
-                    "       ,case when (cpci.attribute4 like '%RE61%' and cpci.attribute4 not like '%P1%') then 1" +
-                    "             when (cpci.attribute4 like '%RE61%' and cpci.attribute4 like '%P1%') then 2" +
-                    "             when cpci.attribute4 like '%RE65%' then 3" +
-                    "             when cpci.attribute4 like '%RE161%' then 4" +
-                    "             else null" +
-                    "       end  AS rank_value" +
-                    "  FROM apps.Cux_Urgent_Items_V t1" +
-                    "  LEFT JOIN apps.cux_plan_code_info cpci " +
-                    "       ON t1.ITEM_CODE = cpci.segment1" +
-                    " WHERE warehouse_keeper in ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29')" +
-                    "        )" +
-                    " SELECT  *" +
-                    " FROM RankedItems" +
-                    " WHERE rank_value = (SELECT MIN(rank_value) " +
-                    "                    FROM RankedItems ri " +
-                    "                    WHERE ri.ITEM_CODE = RankedItems.ITEM_CODE" +
-                    "                      AND ri.PRIORITY_LEVEL = RankedItems.PRIORITY_LEVEL)" +
-                    " ORDER BY RankedItems.PRIORITY_LEVEL,RankedItems.RECEIVED_DATE";
+            String sql = "SELECT *" +
+                    "FROM (" +
+                    "    SELECT DISTINCT " +
+                    "        t1.*," +
+                    "        CASE " +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 NOT LIKE '%P1%') THEN 'RE61'" +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 LIKE '%P1%') THEN 'RE61-P1'" +
+                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 'RE65'" +
+                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 'RE161'" +
+                    "            ELSE NULL" +
+                    "        END AS attribute4_category," +
+                    "        CASE " +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 NOT LIKE '%P1%') THEN 1" +
+                    "            WHEN (cpci.attribute4 LIKE '%RE61%' AND cpci.attribute4 LIKE '%P1%') THEN 2" +
+                    "            WHEN cpci.attribute4 LIKE '%RE65%' THEN 3" +
+                    "            WHEN cpci.attribute4 LIKE '%RE161%' THEN 4" +
+                    "            ELSE NULL" +
+                    "        END AS rank_value" +
+                    "    FROM " +
+                    "        apps.Cux_Urgent_Items_V t1" +
+                    "    LEFT JOIN " +
+                    "        apps.cux_plan_code_info cpci ON t1.ITEM_CODE = cpci.segment1" +
+                    "    WHERE " +
+                    "        warehouse_keeper IN ('WH21','WH22','WH23','WH24','WH25','WH26','WH27','WH28','WH29')" +
+                    ") subquery " +
+                    "WHERE rank_value = (" +
+                    "    SELECT MIN(" +
+                    "        CASE " +
+                    "            WHEN (cpci2.attribute4 LIKE '%RE61%' AND cpci2.attribute4 NOT LIKE '%P1%') THEN 1" +
+                    "            WHEN (cpci2.attribute4 LIKE '%RE61%' AND cpci2.attribute4 LIKE '%P1%') THEN 2" +
+                    "            WHEN cpci2.attribute4 LIKE '%RE65%' THEN 3" +
+                    "            WHEN cpci2.attribute4 LIKE '%RE161%' THEN 4" +
+                    "            ELSE NULL" +
+                    "        END" +
+                    "    )" +
+                    "    FROM apps.cux_plan_code_info cpci2" +
+                    "    WHERE subquery.ITEM_CODE = cpci2.segment1" +
+                    ")" +
+                    "OR rank_value IS NULL " +
+                    "order by subquery.PRIORITY_LEVEL,subquery.RECEIVED_DATE";
             statement = conn.prepareStatement(sql);
             resultset = statement.executeQuery();
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
@@ -628,181 +604,160 @@ public class UrgentItemsServlet extends HttpServlet /*implements SingleThreadMod
         ArrayList<UrgentItems> list = new ArrayList<UrgentItems>();
         try {
             conn = db.getCon();
-//			String sql = "select t.COL1 ," +
-//					"       t.COL2 ," +
-//					"       t.COL3 ," +
-//					"       t.COL4 ," +
-//					"       t.COL5 ," +
-//					"       t.COL6 ," +
-//					"       to_char(t.COL7, 'yyyy/mm/dd hh24:mi:ss') COL7," +
-//					"       (case " +
-//					"         when t.COL9 = 'CHECK' then to_char(t.COL8, 'yyyy/mm/dd hh24:mi:ss')" +
-//					"         else ''" +
-//					"       end) COL8," +
-//					"       decode(t.COL9,'CHECK','已检验','FENLEI','已分类','PENDING','待定','') COL9," +
-//					"       t.COL10 ," +
-//					"ceil(sysdate - t.COL7)," +
-//					"       (case " +
-//					"         when ceil(sysdate - t.COL7) >1 then" +
-//					"           'Y'" +
-//					"         when ceil(sysdate - t.COL7) <=1 then" +
-//					"           'N'" +
-//					"         else" +
-//					"           'N'" +
-//					"         end ) cqgz from apps.cux_material_retrun_dashboard t " +
-//					" where 1=1 " +
-//					"   and t.COL9 <> 'SUCCEED'" +
-//					"   order by (case " +
-//					"         when ceil(sysdate - t.COL7) >1 then" +
-//					"           'Y'" +
-//					"         when ceil(sysdate - t.COL7) <=1 then" +
-//					"           'N'" +
-//					"         else" +
-//					"           'N'" +
-//					"         end ) desc";
-//            String sql = "WITH RankedItems AS (" +
-//                    "     SELECT distinct t.COL1 ," +
-//                    "                 t.COL2 ," +
-//                    "                 t.COL3 ," +
-//                    "                 t.COL4 ," +
-//                    "                 t.COL5 ," +
-//                    "                 t.COL6 ," +
-//                    "                 to_char(t.COL7, 'yyyy/mm/dd hh24:mi:ss') COL7," +
-//                    "                 (case " +
-//                    "                   when t.COL9 = 'CHECK' then to_char(t.COL8, 'yyyy/mm/dd hh24:mi:ss')" +
-//                    "                   else ''" +
-//                    "                 end) COL8," +
-//                    "                 decode(t.COL9,'CHECK','已检验','FENLEI','已分类','PENDING','待定','') COL9," +
-//                    "                 t.COL10 ," +
-//                    "          ceil(sysdate - t.COL7)," +
-//                    "                 (case " +
-//                    "                   when ceil(sysdate - t.COL7) >1 then" +
-//                    "                     'Y'" +
-//                    "                   when ceil(sysdate - t.COL7) <=1 then" +
-//                    "                     'N'" +
-//                    "                   else" +
-//                    "                     'N'" +
-//                    "                   end ) cqgz," +
-//                    "                   case when (cpci.attribute4 like '%RE61-%' and cpci.attribute4 not like '%RE61-P1%') then 'RE61'" +
-//                    "                        when cpci.attribute4 like '%RE61-P1%' then 'RE61-P1'" +
-//                    "                        when cpci.attribute4 like '%RE65%' then 'RE65'" +
-//                    "                        when cpci.attribute4 like '%RE161%' then 'RE161'" +
-//                    "                        else null" +
-//                    "                   end  AS attribute4_category " +
-//                    "                   ,case when (cpci.attribute4 like '%RE61-%' and cpci.attribute4 not like '%RE61-P1%') then 1" +
-//                    "                         when cpci.attribute4 like '%RE61-P1%' then 2" +
-//                    "                         when cpci.attribute4 like '%RE65%' then 3" +
-//                    "                         when cpci.attribute4 like '%RE161%' then 4" +
-//                    "                         else null" +
-//                    "                   end  AS rank_value" +
-//                    "                   from apps.cux_material_retrun_dashboard t " +
-//                    "                   left join apps.cux_plan_code_info cpci " +
-//                    "                         ON t.COL3 = cpci.segment1" +
-//                    "           where 1=1 " +
-//                    "             and t.COL9 <> 'SUCCEED'" +
-//                    "             order by (case " +
-//                    "                   when ceil(sysdate - t.COL7) >1 then" +
-//                    "                     'Y'" +
-//                    "                   when ceil(sysdate - t.COL7) <=1 then" +
-//                    "                     'N'" +
-//                    "                   else" +
-//                    "                     'N'" +
-//                    "                   end ) desc)" +
-//                    "SELECT  * " +
-//                    "FROM RankedItems " +
-//                    "WHERE rank_value = (SELECT MIN(rank_value) " +
-//                    "                    FROM RankedItems ri " +
-//                    "                    WHERE ri.COL3 = RankedItems.COL3)" +
-//                    "order by COL7,CQGZ  ";
-            String sql = "WITH RankedItems AS " +
-                    " (select distinct t.COL1, " +
-                    "                  t.COL2, " +
-                    "                  t.COL3, " +
-                    "                  t.COL4, " +
-                    "                  t.COL5, " +
-                    "                  t.COL6, " +
-                    "                  to_char(t.COL7, 'yyyy/mm/dd hh24:mi:ss') COL7, " +
-                    "                  (case " +
-                    "                    when t.COL9 = 'CHECK' then " +
-                    "                     to_char(t.COL8, 'yyyy/mm/dd hh24:mi:ss') " +
-                    "                    else " +
-                    "                     '' " +
-                    "                  end) COL8, " +
-                    "                  decode(t.COL9, " +
-                    "                         'CHECK', " +
-                    "                         '已检验', " +
-                    "                         'FENLEI', " +
-                    "                         '已分类', " +
-                    "                         'PENDING', " +
-                    "                         '待定', " +
-                    "                         '') COL9, " +
-                    "                  t.COL10, " +
-                    "                  ceil(sysdate - t.COL7), " +
-                    "                  (case " +
-                    "                    when ceil(sysdate - t.COL7) > 1 then " +
-                    "                     'Y' " +
-                    "                    when ceil(sysdate - t.COL7) <= 1 then " +
-                    "                     'N' " +
-                    "                    else " +
-                    "                     'N' " +
-                    "                  end) cqgz, " +
-                    "                  case " +
-                    "                    when (wdj.attribute4 like '%RE61%' and " +
-                    "                         wdj.attribute4 not like '%P1%') then " +
-                    "                     'RE61' " +
-                    "                    when (wdj.attribute4 like '%RE61%' and wdj.attribute4 like '%P1%') then " +
-                    "                     'RE61-P1' " +
-                    "                    when wdj.attribute4 like '%RE65%' then " +
-                    "                     'RE65' " +
-                    "                    when wdj.attribute4 like '%RE161%' then " +
-                    "                     'RE161' " +
-                    "                    else " +
-                    "                     null " +
-                    "                  end AS attribute4_category, " +
-                    "                  case " +
-                    "                    when (wdj.attribute4 like '%RE61%' and " +
-                    "                         wdj.attribute4 not like '%P1%') then " +
-                    "                     1 " +
-                    "                    when (wdj.attribute4 like '%RE61%' and wdj.attribute4 like '%P1%') then " +
-                    "                     2 " +
-                    "                    when wdj.attribute4 like '%RE65%' then " +
-                    "                     3 " +
-                    "                    when wdj.attribute4 like '%RE161%' then " +
-                    "                     4 " +
-                    "                    else " +
-                    "                     null " +
-                    "                  end AS rank_value " +
-                    "    from apps.cux_material_retrun_dashboard t " +
-                    "    left join apps.mtl_system_items_b msib " +
-                    "      on t.col3 = msib.segment1 " +
-                    "     and msib.organization_id = 83 " +
-                    "     and MSIB.ITEM_TYPE <> 'PH' " +
-                    "   " +
-                    "    left join apps.wip_requirement_operations wro " +
-                    "      on wro.inventory_item_id = msib.inventory_item_id " +
-                    "   " +
-                    "    left join apps.wip_discrete_jobs wdj " +
-                    "      on wro.wip_entity_id = wdj.wip_entity_id " +
-                    "   where 1 = 1 " +
-                    "     and (wdj.attribute4 like '%RE61-%' OR wdj.attribute4 like '%RE65-%' OR " +
-                    "         wdj.attribute4 like '%RE161-%') " +
-                    "         " +
-                    "     and t.COL9 <> 'SUCCEED' " +
-                    "   order by (case " +
-                    "              when ceil(sysdate - t.COL7) > 1 then " +
-                    "               'Y' " +
-                    "              when ceil(sysdate - t.COL7) <= 1 then " +
-                    "               'N' " +
-                    "              else " +
-                    "               'N' " +
-                    "            end) desc) " +
-                    " " +
-                    "SELECT * " +
-                    "  FROM RankedItems " +
-                    " WHERE rank_value = (SELECT MIN(rank_value) " +
-                    "                       FROM RankedItems ri " +
-                    "                      WHERE ri.col3 = RankedItems.COL3) " +
-                    " order by COL7, CQGZ ";
+//            String sql = "WITH RankedItems AS " +
+//                    " (select distinct t.COL1, " +
+//                    "                  t.COL2, " +
+//                    "                  t.COL3, " +
+//                    "                  t.COL4, " +
+//                    "                  t.COL5, " +
+//                    "                  t.COL6, " +
+//                    "                  to_char(t.COL7, 'yyyy/mm/dd hh24:mi:ss') COL7, " +
+//                    "                  (case " +
+//                    "                    when t.COL9 = 'CHECK' then " +
+//                    "                     to_char(t.COL8, 'yyyy/mm/dd hh24:mi:ss') " +
+//                    "                    else " +
+//                    "                     '' " +
+//                    "                  end) COL8, " +
+//                    "                  decode(t.COL9, " +
+//                    "                         'CHECK', " +
+//                    "                         '已检验', " +
+//                    "                         'FENLEI', " +
+//                    "                         '已分类', " +
+//                    "                         'PENDING', " +
+//                    "                         '待定', " +
+//                    "                         '') COL9, " +
+//                    "                  t.COL10, " +
+//                    "                  ceil(sysdate - t.COL7), " +
+//                    "                  (case " +
+//                    "                    when ceil(sysdate - t.COL7) > 1 then " +
+//                    "                     'Y' " +
+//                    "                    when ceil(sysdate - t.COL7) <= 1 then " +
+//                    "                     'N' " +
+//                    "                    else " +
+//                    "                     'N' " +
+//                    "                  end) cqgz, " +
+//                    "                  case " +
+//                    "                    when (wdj.attribute4 like '%RE61%' and wdj.attribute4 not like '%P1%') then 'RE61' " +
+//                    "                    when (wdj.attribute4 like '%RE61%' and wdj.attribute4 like '%P1%') then 'RE61-P1' " +
+//                    "                    when wdj.attribute4 like '%RE65%' then 'RE65' " +
+//                    "                    when wdj.attribute4 like '%RE161%' then 'RE161' " +
+//                    "                    else null " +
+//                    "                  end AS attribute4_category, " +
+//                    "                  case " +
+//                    "                    when (wdj.attribute4 like '%RE61%' and wdj.attribute4 not like '%P1%') then  1 " +
+//                    "                    when (wdj.attribute4 like '%RE61%' and wdj.attribute4 like '%P1%') then  2 " +
+//                    "                    when wdj.attribute4 like '%RE65%' then  3 " +
+//                    "                    when wdj.attribute4 like '%RE161%' then  4 " +
+//                    "                    else null " +
+//                    "                  end AS rank_value " +
+//                    "    from apps.cux_material_retrun_dashboard t " +
+//                    "    left join apps.mtl_system_items_b msib " +
+//                    "      on t.col3 = msib.segment1 " +
+//                    "     and msib.organization_id = 83 " +
+//                    "     and MSIB.ITEM_TYPE <> 'PH' " +
+//                    "   " +
+//                    "    left join apps.wip_requirement_operations wro " +
+//                    "      on wro.inventory_item_id = msib.inventory_item_id " +
+//                    "   " +
+//                    "    left join apps.wip_discrete_jobs wdj " +
+//                    "      on wro.wip_entity_id = wdj.wip_entity_id " +
+//                    "   where 1 = 1 " +
+//                    "     and (wdj.attribute4 like '%RE61-%' OR wdj.attribute4 like '%RE65-%' OR wdj.attribute4 like '%RE161-%') " +
+//                    "     and t.COL9 <> 'SUCCEED' " +
+//                    "   order by (case " +
+//                    "              when ceil(sysdate - t.COL7) > 1 then " +
+//                    "               'Y' " +
+//                    "              when ceil(sysdate - t.COL7) <= 1 then " +
+//                    "               'N' " +
+//                    "              else " +
+//                    "               'N' " +
+//                    "            end) desc) " +
+//                    " " +
+//                    "SELECT * " +
+//                    "  FROM RankedItems " +
+//                    " WHERE rank_value = (SELECT MIN(rank_value) " +
+//                    "                       FROM RankedItems ri " +
+//                    "                      WHERE ri.col3 = RankedItems.COL3) " +
+//                    " order by COL7, CQGZ ";
+            String sql = "SELECT * " +
+                    "FROM (" +
+                    "    SELECT DISTINCT " +
+                    "        t.COL1," +
+                    "        t.COL2," +
+                    "        t.COL3," +
+                    "        t.COL4," +
+                    "        t.COL5," +
+                    "        t.COL6," +
+                    "        TO_CHAR(t.COL7, 'yyyy/mm/dd hh24:mi:ss') AS COL7," +
+                    "        CASE " +
+                    "            WHEN t.COL9 = 'CHECK' THEN TO_CHAR(t.COL8, 'yyyy/mm/dd hh24:mi:ss')" +
+                    "            ELSE ''" +
+                    "        END AS COL8," +
+                    "        DECODE(t.COL9," +
+                    "               'CHECK', '已检验'," +
+                    "               'FENLEI', '已分类'," +
+                    "               'PENDING', '待定'," +
+                    "               '') AS COL9," +
+                    "        t.COL10," +
+                    "        CEIL(SYSDATE - t.COL7) AS days_difference," +
+                    "        CASE " +
+                    "            WHEN CEIL(SYSDATE - t.COL7) > 1 THEN 'Y'" +
+                    "            WHEN CEIL(SYSDATE - t.COL7) <= 1 THEN 'N'" +
+                    "            ELSE 'N'" +
+                    "        END AS cqgz," +
+                    "        CASE " +
+                    "            WHEN (wdj.attribute4 LIKE '%RE61%' AND wdj.attribute4 NOT LIKE '%P1%') THEN 'RE61'" +
+                    "            WHEN (wdj.attribute4 LIKE '%RE61%' AND wdj.attribute4 LIKE '%P1%') THEN 'RE61-P1'" +
+                    "            WHEN wdj.attribute4 LIKE '%RE65%' THEN 'RE65'" +
+                    "            WHEN wdj.attribute4 LIKE '%RE161%' THEN 'RE161'" +
+                    "            ELSE NULL" +
+                    "        END AS attribute4_category," +
+                    "        CASE " +
+                    "            WHEN (wdj.attribute4 LIKE '%RE61%' AND wdj.attribute4 NOT LIKE '%P1%') THEN 1" +
+                    "            WHEN (wdj.attribute4 LIKE '%RE61%' AND wdj.attribute4 LIKE '%P1%') THEN 2" +
+                    "            WHEN wdj.attribute4 LIKE '%RE65%' THEN 3" +
+                    "            WHEN wdj.attribute4 LIKE '%RE161%' THEN 4" +
+                    "            ELSE NULL" +
+                    "        END AS rank_value" +
+                    "    FROM " +
+                    "        apps.cux_material_retrun_dashboard t" +
+                    "    LEFT JOIN " +
+                    "        apps.mtl_system_items_b msib ON t.col3 = msib.segment1 AND msib.organization_id = 83 AND MSIB.ITEM_TYPE <> 'PH'" +
+                    "    LEFT JOIN " +
+                    "        apps.wip_requirement_operations wro ON wro.inventory_item_id = msib.inventory_item_id" +
+                    "    LEFT JOIN " +
+                    "        apps.wip_discrete_jobs wdj ON wro.wip_entity_id = wdj.wip_entity_id" +
+                    "    WHERE " +
+                    "        (wdj.attribute4 LIKE '%RE61-%' OR wdj.attribute4 LIKE '%RE65-%' OR wdj.attribute4 LIKE '%RE161-%')" +
+                    "        AND t.COL9 <> 'SUCCEED'" +
+                    ") subquery " +
+                    "WHERE rank_value = (" +
+                    "    SELECT MIN(rank_value)" +
+                    "    FROM (" +
+                    "        SELECT " +
+                    "            CASE " +
+                    "                WHEN (wdj.attribute4 LIKE '%RE61%' AND wdj.attribute4 NOT LIKE '%P1%') THEN 1" +
+                    "                WHEN (wdj.attribute4 LIKE '%RE61%' AND wdj.attribute4 LIKE '%P1%') THEN 2" +
+                    "                WHEN wdj.attribute4 LIKE '%RE65%' THEN 3" +
+                    "                WHEN wdj.attribute4 LIKE '%RE161%' THEN 4" +
+                    "                ELSE NULL" +
+                    "            END AS rank_value," +
+                    "            t.col3" +
+                    "        FROM " +
+                    "            apps.cux_material_retrun_dashboard t" +
+                    "        LEFT JOIN " +
+                    "            apps.mtl_system_items_b msib ON t.col3 = msib.segment1 AND msib.organization_id = 83 AND MSIB.ITEM_TYPE <> 'PH'" +
+                    "        LEFT JOIN " +
+                    "            apps.wip_requirement_operations wro ON wro.inventory_item_id = msib.inventory_item_id" +
+                    "        LEFT JOIN " +
+                    "            apps.wip_discrete_jobs wdj ON wro.wip_entity_id = wdj.wip_entity_id" +
+                    "        WHERE " +
+                    "            (wdj.attribute4 LIKE '%RE61-%' OR wdj.attribute4 LIKE '%RE65-%' OR wdj.attribute4 LIKE '%RE161-%')" +
+                    "            AND t.COL9 <> 'SUCCEED'" +
+                    "    ) ri" +
+                    "    WHERE ri.col3 = subquery.COL3" +
+                    ")" +
+                    "ORDER BY COL7, cqgz";
             statement = conn.prepareStatement(sql);
             resultset = statement.executeQuery();
 
