@@ -6,7 +6,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>结构料接收看板</title>
     <!-- <meta http-equiv="refresh" content="10">  -->
     <style type="text/css">
         /*#header {width: 100%;height: 30px;background-color: black;}*/
@@ -49,7 +49,7 @@
 <%--    </form>--%>
 
     <table id="urgentTable" border="1" cellspacing="0px"
-           style="font-family: 宋体;border-collapse:collapse;border-color: white;">
+           style="font-family: 宋体;border-collapse:collapse;border-color: white;height: 200px">
         <tr style="color:white;">
             <th style="background:black;top:0;position: sticky;width:4%;">序号</th>
             <th style="background:black;top:0;position: sticky;width:6%;">仓管员</th>
@@ -184,6 +184,8 @@
             }
         %>
     </table>
+
+
 </div>
 
 

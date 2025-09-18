@@ -6,7 +6,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>退料看板</title>
     <!-- <meta http-equiv="refresh" content="10">  -->
     <style type="text/css">
         #header {

@@ -6,7 +6,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Insert title here</title>
+    <title>结构料接收看板</title>
     <!-- <meta http-equiv="refresh" content="10">  -->
     <style type="text/css">
         #header {width: 100%;height: 30px;background-color: black;}
